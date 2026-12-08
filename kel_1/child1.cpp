@@ -1,5 +1,6 @@
 #include <iostream>
 #include "child1.h"
+
 void create_list_child1(List_child1 &L) {
   L.first = nullptr;
 }
@@ -31,4 +32,64 @@ void delete_first_child1(List_child1 &L, adr_child1 &P) {
   L.first = L.first->next;
   P->next = nullptr;
   }
+}
+
+void delete_last_child1(List_child1 &L, adr_child1 &P) {
+    if (L.first != nullptr) {
+        if (L.first->next == nullptr) {
+            P = L.first;
+            L.first = nullptr;
+        } else {
+            adr_child1 Q = L.first;
+
+            while (Q->next->next != nullptr) {
+                Q = Q->next;
+            }
+
+            P = Q->next;
+            Q->next = nullptr;
+        }
+    }
+}
+
+void delete_child1(List_child1 &L, adr_child1 &P) {
+    if (L.first != nullptr && P != nullptr) {
+        if (L.first == P) {
+            delete_first_child1(L, P);
+        } else {
+            adr_child1 Q = L.first;
+
+            while (Q->next != nullptr && Q->next != P) {
+                Q = Q->next;
+            }
+
+            if (Q->next == P) {
+                Q->next = P->next;
+                P->next = nullptr;
+            }
+        }
+    }
+}
+
+void print_list_child1(List_child1 L, bool all) {
+    adr_child1 P = L.first;
+
+    while (P != nullptr) {
+        print_data(P->info, all);
+        P = P->next;
+    }
+}
+
+adr_child1 find_element_child1(List_child1 L, info_child1 x) {
+    adr_child1 P = L.first;
+
+    while (P != nullptr) {
+        if (P->info.idJadwal == x.idJadwal) {
+            return P;
+        }
+
+        P = P->next;
+    }
+
+    return nullptr;
 }
