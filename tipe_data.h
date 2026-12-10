@@ -5,11 +5,20 @@
 using namespace std;
 
 struct info_parent1{
-    string id;
+    string tujuan_penerbangan;
+    string asal_penerbangan;
+    string id_rute;
+    float jarak;
+    int durasi;
 };
 
 struct info_child1{
-    string id;
+    string waktu_takeoff;
+    string waktu_landing;
+    string nama_pesawat;
+    string id_flight;
+    float harga;
+    int kapasitas;
 };
 
 struct info_parent2{
