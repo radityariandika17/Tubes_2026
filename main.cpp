@@ -32,6 +32,8 @@ void main_menu();
 
 int main()
 {
+    create_list_parent1(L_p1);
+    create_list_child1(L_c1);
     main_menu();
     return 0;
 }

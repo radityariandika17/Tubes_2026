@@ -116,9 +116,10 @@ void print_list_parent1(List_parent1 L, bool all) {
         cout << "Durasi: " << P->info.durasi << endl;
 
         if (all) {
-             print_list_rel1(P->relasi, all);
+            cout << endl;
+            print_list_rel1(P->relasi, all);
         }
-
+        cout << "\n----------------------------------------\n\n";
         P = P->next;
     }
 }

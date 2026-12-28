@@ -82,8 +82,9 @@ void print_list_child1(List_child1 L, bool all) {
             cout << "Landing: " << P->info.waktu_landing << endl;
             cout << "Harga: " << P->info.harga << endl;
             cout << "Kapasitas: " << P->info.kapasitas << endl;
+            cout << "\n----------------------------------------\n\n";
+            
         }
-
         P = P->next;
     }
 }

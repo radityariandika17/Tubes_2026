@@ -94,6 +94,7 @@ void print_list_rel1(List_rel1 L, bool all) {
                 cout << "Kapasitas: " << P->child->info.kapasitas << endl;
             }
         }
+        cout << endl;
         P = P->next;
     }
 }
