@@ -80,15 +80,22 @@ void delete_rel1(List_rel1 &L, adr_rel1 &P) {
 }
 
 void print_list_rel1(List_rel1 L, bool all) {
-  adr_rel1 P = L.first;
-  while (P != nullptr) {
-      cout << P->child << endl;
-      if (all) {
-          P = P->next;
-      } else {
-          P = nullptr;
-      }
-  }
+    adr_rel1 P = L.first;
+
+    while (P != nullptr) {
+        if (P->child != nullptr) {
+            cout << "ID Flight: " << P->child->info.id_flight << endl;
+            cout << "Nama Pesawat: " << P->child->info.nama_pesawat << endl;
+
+            if (all) {
+                cout << "Takeoff: " << P->child->info.waktu_takeoff << endl;
+                cout << "Landing: " << P->child->info.waktu_landing << endl;
+                cout << "Harga: " << P->child->info.harga << endl;
+                cout << "Kapasitas: " << P->child->info.kapasitas << endl;
+            }
+        }
+        P = P->next;
+    }
 }
 
 adr_rel1 find_element_rel1(List_rel1 L, adr_child1 child) {
