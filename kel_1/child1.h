@@ -5,16 +5,6 @@
 
 #include <iostream>
 using namespace std;
-struct jadwal {
-    string idJadwal;
-    string namaMaskapai;
-    string tanggal;
-    string jamBerangkat;
-    string jamTiba;
-    int harga;
-    int kapasitas;
-};
-typedef jadwal info_child1;
 typedef struct elm_child1 *adr_child1;
 
 struct elm_child1 {

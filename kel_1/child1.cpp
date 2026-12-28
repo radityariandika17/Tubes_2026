@@ -75,7 +75,16 @@ void print_list_child1(List_child1 L, bool all) {
     adr_child1 P = L.first;
 
     while (P != nullptr) {
-        print_data(P->info, all);
+        cout << "ID Flight: " << P->info.id_flight << endl;
+        cout << "Nama Pesawat: " << P->info.nama_pesawat << endl;
+
+        if (all) {
+            cout << "Takeoff: " << P->info.waktu_takeoff << endl;
+            cout << "Landing: " << P->info.waktu_landing << endl;
+            cout << "Harga: " << P->info.harga << endl;
+            cout << "Kapasitas: " << P->info.kapasitas << endl;
+        }
+
         P = P->next;
     }
 }
@@ -84,7 +93,7 @@ adr_child1 find_element_child1(List_child1 L, info_child1 x) {
     adr_child1 P = L.first;
 
     while (P != nullptr) {
-        if (P->info.idJadwal == x.idJadwal) {
+        if (P->info.id_flight == x.id_flight) {
             return P;
         }
 

@@ -18,7 +18,7 @@ void insert_first_rel1(List_rel1 &L, adr_rel1 P) {
       L.first = P;
   } else {
       P->next = L.first;
-      L.first = p;
+      L.first = P;
   }
 }
 
@@ -44,7 +44,7 @@ void delete_first_rel1(List_rel1 &L, adr_rel1 &P) {
   }
 }
 
-void delete_last_rel1(List_rel1 &L, adr_crel1 &P) {
+void delete_last_rel1(List_rel1 &L, adr_rel1 &P) {
   if (L.first != nullptr) {
     if (L.first->next == nullptr) {
         P = L.first;

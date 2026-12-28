@@ -93,14 +93,7 @@ void print_list_parent1(List_parent1 L, bool all) {
         cout << "Durasi: " << P->info.durasi << endl;
 
         if (all) {
-            print_list_rel1(P->relasi, all);
-            adr_rel1 Q = P->relasi.first;
-            while(Q !=nullptr){
-              if(  Q->child != nullptr){
-                print_data(Q->child->info, all);
-              }
-              Q = Q->next;
-            }
+             print_list_rel1(P->relasi, all);
         }
 
         P = P->next;
@@ -109,18 +102,32 @@ void print_list_parent1(List_parent1 L, bool all) {
 adr_parent1 find_element_parent1(List_parent1 L, info_parent1 x){
     adr_parent1 P = L.first;
     while (P != nullptr) {
-        if (P->info.tujuan_penerbangan == x.tujuan_penerbangan 
-            && P->info.asal_penerbangan == x.asal_penerbangan && P->info.id_rute == x.id_rute &&
-            P->info.jarak == x.jarak && P->info.durasi == x.durasi) {
+        if (P->info.tujuan_penerbangan == x.tujuan_penerbangan && P->info.asal_penerbangan == x.asal_penerbangan && P->info.id_rute == x.id_rute &&
+ P->info.jarak == x.jarak && P->info.durasi == x.durasi) {
             return P;
         }
         P = P->next;
     }
+    return nullptr;
 }
 
 void add_child1(adr_parent1 &R, adr_child1 K){
+    if (R != nullptr && K != nullptr) {
+        adr_rel1 P = find_element_rel1(R->relasi, K);
 
+        if (P == nullptr) {
+            P = alokasi_rel1(K);
+            insert_last_rel1(R->relasi, P);
+        }
+    }
 }
 void remove_child1(adr_parent1 &R, adr_child1 &K){
+    if (R != nullptr && K != nullptr) {
+        adr_rel1 P = find_element_rel1(R->relasi, K);
 
+        if (P != nullptr) {
+            delete_rel1(R->relasi, P);
+            delete P;
+        }
+    }
 }
